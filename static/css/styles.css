@@ -1,0 +1,647 @@
+:root {
+  --fundo: #f7f7f8;
+  --superficie: #ffffff;
+  --coluna: #f0f1f3;
+  --texto: #1f2328;
+  --texto-suave: #656d76;
+  --borda: #d8dade;
+  --destaque: #1f6f78;
+  --destaque-escuro: #185860;
+  --perigo: #b3261e;
+  --raio: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  line-height: 1.5;
+}
+
+.topo {
+  padding: 12px 20px;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
+}
+
+.topo h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+main {
+  padding: 20px;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Barra de ações no topo de cada tela */
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.acoes-quadro {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+/* Botões */
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--destaque);
+  background: var(--destaque);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: var(--raio);
+}
+
+button:hover {
+  background: var(--destaque-escuro);
+  border-color: var(--destaque-escuro);
+}
+
+/* Botão "texto" sem fundo, para ações secundárias */
+button.link {
+  background: none;
+  border: none;
+  color: var(--destaque);
+  padding: 6px 8px;
+}
+
+button.link:hover {
+  background: rgba(31, 111, 120, 0.08);
+}
+
+button.link.perigo {
+  color: var(--perigo);
+}
+
+button.link.perigo:hover {
+  background: rgba(179, 38, 30, 0.08);
+}
+
+input[type="text"],
+textarea {
+  font: inherit;
+  color: var(--texto);
+  padding: 6px 10px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: 2px solid var(--destaque);
+  outline-offset: -1px;
+}
+
+.inline {
+  display: flex;
+  gap: 8px;
+}
+
+/* O campo de texto cresce/encolhe e o botão ao lado nunca é cortado. */
+.inline input[type="text"] {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Lista de quadros */
+.lista-quadros {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.lista-quadros li {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.lista-quadros li:hover {
+  border-color: var(--destaque);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Alça de arraste do quadro (barrinha no topo do cartão) */
+.grip {
+  cursor: grab;
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  padding: 2px 0;
+  user-select: none;
+  border-bottom: 1px solid var(--borda);
+}
+
+.grip::before {
+  content: "⠿⠿⠿";
+}
+
+.grip:active {
+  cursor: grabbing;
+}
+
+/* O corpo do quadro é um botão grande e clicável */
+.cartao-quadro {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--texto);
+  text-align: left;
+  padding: 18px 16px;
+  font-size: 1.05rem;
+}
+
+.cartao-quadro:hover {
+  background: rgba(31, 111, 120, 0.05);
+}
+
+.cartao-quadro .nome-quadro {
+  font-weight: 600;
+}
+
+.acoes-card {
+  display: flex;
+  gap: 4px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--borda);
+}
+
+.acoes-card .link {
+  font-size: 0.85rem;
+}
+
+.vazio {
+  color: var(--texto-suave);
+  padding: 8px 0;
+}
+
+/* Quadro: colunas lado a lado com rolagem horizontal */
+.colunas {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.coluna {
+  background: var(--coluna);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  width: 270px;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 160px);
+}
+
+.coluna-topo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  cursor: grab;
+}
+
+.coluna-topo:active {
+  cursor: grabbing;
+}
+
+.coluna-topo .titulo-coluna {
+  flex: 1;
+  font-weight: 600;
+  color: var(--texto);
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+/* Pista visual de que o título é clicável para renomear */
+.editavel {
+  cursor: text;
+}
+
+.editavel:hover {
+  background: rgba(31, 111, 120, 0.08);
+}
+
+/* Contador de cartões na coluna */
+.contador {
+  min-width: 22px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 0 6px;
+}
+
+.cartoes {
+  list-style: none;
+  margin: 0;
+  padding: 0 10px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.cartao {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 10px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+}
+
+.cartao:hover {
+  border-color: var(--destaque);
+}
+
+.cartao:active {
+  cursor: grabbing;
+}
+
+/* Cartão "fantasma" enquanto arrasta */
+.cartao.arrastando {
+  opacity: 0.4;
+  border-style: dashed;
+}
+
+.cartao-topo {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.check-cartao {
+  margin: 2px 0 0;
+  cursor: pointer;
+  accent-color: var(--destaque);
+  flex: 0 0 auto;
+}
+
+.cartao .titulo {
+  font-size: 0.95rem;
+}
+
+/* Cartão concluído: esmaecido e com o título riscado */
+.cartao.concluido {
+  opacity: 0.6;
+}
+
+.cartao.concluido .titulo {
+  text-decoration: line-through;
+  color: var(--texto-suave);
+}
+
+.cartao .previa-descricao {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+/* Estado vazio dentro de uma coluna */
+.sem-cartoes {
+  list-style: none;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  font-style: italic;
+  padding: 4px 2px 8px;
+}
+
+.add-cartao {
+  padding: 10px;
+}
+
+.add-cartao input {
+  width: 100%;
+}
+
+/* Coluna "fantasma" para adicionar nova coluna */
+.nova-coluna {
+  width: 270px;
+  flex: 0 0 auto;
+  border: 1px dashed var(--borda);
+  border-radius: var(--raio);
+  padding: 12px;
+}
+
+.nova-coluna form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.linha-cor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+/* Diálogo */
+dialog {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 20px;
+  width: min(420px, 90vw);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+dialog h3 {
+  margin: 0 0 12px;
+}
+
+#form-cartao label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+#form-cartao input,
+#form-cartao textarea {
+  width: 100%;
+  margin-top: 4px;
+  color: var(--texto);
+  font-size: 1rem;
+}
+
+/* Subtarefas dentro do diálogo */
+#subtarefas-area {
+  margin-bottom: 16px;
+}
+
+#subtarefas-area h4 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+.sub-progresso {
+  color: var(--texto-suave);
+  font-weight: normal;
+  font-size: 0.85rem;
+}
+
+#lista-subtarefas {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+#lista-subtarefas li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+#lista-subtarefas input[type="checkbox"] {
+  accent-color: var(--destaque);
+  cursor: pointer;
+}
+
+#lista-subtarefas .sub-titulo {
+  flex: 1;
+}
+
+#lista-subtarefas .sub-titulo.concluida {
+  text-decoration: line-through;
+  color: var(--texto-suave);
+}
+
+/* Contador de subtarefas no cartão do quadro */
+.cartao .sub-contagem {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 0 8px;
+}
+
+.cartao .sub-contagem.completo {
+  color: #fff;
+  background: var(--destaque);
+  border-color: var(--destaque);
+}
+
+.dialogo-acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dialogo-acoes .espaco {
+  flex: 1;
+}
+
+/* Seletor de cores (quadros e colunas) */
+.menu-cor {
+  position: relative;
+}
+
+.menu-cor summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+
+.menu-cor summary:hover {
+  border-color: var(--destaque);
+}
+
+.menu-cor summary::-webkit-details-marker {
+  display: none;
+}
+
+/* setinha indicando que abre um menu */
+.menu-cor summary::after {
+  content: "▾";
+  font-size: 0.75em;
+  color: var(--texto-suave);
+}
+
+.ponto-cor {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--borda);
+  display: inline-block;
+}
+
+.swatches {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: 0;
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--borda);
+  padding: 0;
+  cursor: pointer;
+}
+
+.swatch.ativa {
+  outline: 2px solid var(--texto);
+  outline-offset: 1px;
+}
+
+/* "Sem cor": círculo branco com um traço diagonal */
+.swatch.sem-cor {
+  background: var(--superficie);
+  background-image: linear-gradient(
+    45deg,
+    transparent 45%,
+    var(--perigo) 45%,
+    var(--perigo) 55%,
+    transparent 55%
+  );
+}
+
+/* Menu de contexto (clique direito na coluna) */
+.menu-contexto {
+  position: fixed;
+  z-index: 20;
+  min-width: 180px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.menu-contexto .mc-cor {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--borda);
+  margin-bottom: 4px;
+}
+
+.menu-contexto .mc-rotulo {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+  margin-bottom: 6px;
+}
+
+.menu-contexto .swatches-inline {
+  display: flex;
+  gap: 6px;
+}
+
+.menu-contexto .mc-item {
+  background: none;
+  border: none;
+  color: var(--texto);
+  text-align: left;
+  padding: 7px 8px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.menu-contexto .mc-item:hover {
+  background: rgba(31, 111, 120, 0.08);
+}
+
+.menu-contexto .mc-item.perigo {
+  color: var(--perigo);
+}
+
+.menu-contexto .mc-item.perigo:hover {
+  background: rgba(179, 38, 30, 0.08);
+}
+
+/* Aviso flutuante (toast) */
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--texto);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: var(--raio);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  font-size: 0.9rem;
+  z-index: 10;
+}
+
+/* Telas pequenas: colunas empilhadas em largura total */
+@media (max-width: 600px) {
+  main {
+    padding: 12px;
+  }
+  .colunas {
+    flex-direction: column;
+  }
+  .coluna,
+  .nova-coluna {
+    width: 100%;
+    max-height: none;
+  }
+  /* Na lista, empilha "Meus quadros" e o form de novo quadro (cada um em
+     linha cheia), para o botão não ser cortado. O cabeçalho do quadro fica. */
+  #tela-lista .barra {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  /* O form de novo quadro quebra: campo em cima, cor + botão embaixo. */
+  #form-novo-quadro {
+    flex-wrap: wrap;
+  }
+  #form-novo-quadro #titulo-novo-quadro {
+    flex-basis: 100%;
+  }
+}

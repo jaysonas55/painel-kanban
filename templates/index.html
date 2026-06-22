@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}?v={{ asset_version }}" />
+</head>
+<body>
+  <header class="topo">
+    <h1>Painel</h1>
+  </header>
+
+  <main>
+    <!-- Tela 1: lista de quadros -->
+    <section id="tela-lista" class="tela">
+      <div class="barra">
+        <h2>Meus quadros</h2>
+        <form id="form-novo-quadro" class="inline">
+          <input type="text" id="titulo-novo-quadro" placeholder="Nome do quadro" required />
+          <button type="submit">Novo quadro</button>
+        </form>
+      </div>
+      <ul id="lista-quadros" class="lista-quadros"></ul>
+      <p id="lista-vazia" class="vazio" hidden>Nenhum quadro ainda. Crie o primeiro acima.</p>
+    </section>
+
+    <!-- Tela 2: visão de um quadro -->
+    <section id="tela-quadro" class="tela" hidden>
+      <div class="barra">
+        <button id="voltar" class="link">&larr; Voltar</button>
+        <h2 id="titulo-quadro"></h2>
+        <div class="acoes-quadro">
+          <button id="excluir-quadro" class="link perigo">Excluir</button>
+        </div>
+      </div>
+      <div id="colunas" class="colunas"></div>
+    </section>
+  </main>
+
+  <!-- Diálogo de edição de cartão (título, descrição e subtarefas) -->
+  <dialog id="dialogo-cartao">
+    <form method="dialog" id="form-cartao">
+      <h3>Editar cartão</h3>
+      <label>Título
+        <input type="text" id="cartao-titulo" required />
+      </label>
+      <label>Descrição
+        <textarea id="cartao-descricao" rows="4"></textarea>
+      </label>
+    </form>
+
+    <!-- Subtarefas: gerenciadas na hora (form próprio, fora do form do cartão) -->
+    <section id="subtarefas-area">
+      <h4>Subtarefas <span id="sub-progresso" class="sub-progresso"></span></h4>
+      <ul id="lista-subtarefas"></ul>
+      <form id="form-subtarefa" class="inline">
+        <input type="text" id="nova-subtarefa" placeholder="Nova subtarefa" />
+        <button type="submit">Adicionar</button>
+      </form>
+    </section>
+
+    <div class="dialogo-acoes">
+      <button type="button" id="cartao-excluir" class="link perigo">Excluir</button>
+      <span class="espaco"></span>
+      <button type="button" id="cartao-cancelar" class="link">Cancelar</button>
+      <button type="submit" form="form-cartao">Salvar</button>
+    </div>
+  </dialog>
+
+  <!-- Aviso discreto (erros e mensagens), controlado pelo main.js -->
+  <div id="toast" hidden></div>
+
+  <!-- SortableJS: biblioteca do arrastar-e-soltar (carregada antes do app) -->
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+
+  <!-- Import map: aplica o mesmo "?v=" aos módulos que o main.js importa,
+       garantindo que o navegador também não use versões velhas deles. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "{% static 'js/api.js' %}": "{% static 'js/api.js' %}?v={{ asset_version }}",
+      "{% static 'js/board.js' %}": "{% static 'js/board.js' %}?v={{ asset_version }}",
+      "{% static 'js/socket.js' %}": "{% static 'js/socket.js' %}?v={{ asset_version }}"
+    }
+  }
+  </script>
+  <script type="module" src="{% static 'js/main.js' %}?v={{ asset_version }}"></script>
+</body>
+</html>
